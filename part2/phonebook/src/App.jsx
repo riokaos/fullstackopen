@@ -15,24 +15,27 @@ const App = () => {
   const [notiMessage, setNotiMessage] = useState(null)
 
   useEffect(() => {
-    console.log('effect')
     personService
       .getAll()
-      .then(response => {
-        setPersons(response)
+      .then(initialPersons => {
+        setPersons(initialPersons)
       })
-    // axios
-    //   .get('http://localhost:3001/persons')
-    //   .then(response => {
-    //     console.log('promise fulfilled')
-    //     setPersons(response.data)
-    //   })
+      .catch(error => {
+        setErrorMessage(`Failed to load contacts: ${error.message}`)
+      })
   }, [])
-  // console.log('render', persons.length, 'notes')
 
   const personsToShow = filter
-    ? persons.filter(person => person.name.indexOf(filter) > -1)
+    ? persons.filter(person => person.name.includes(filter))
     : persons
+
+  //courses1 = courses1.filter(course => course.genero.length == 6);
+  console.log('personsToShow:', personsToShow);
+
+  //find the empty filed objects
+  const filteredArray = persons.filter((obj) => (obj.name === undefined));
+
+  console.log('filteredArray:', filteredArray);
 
   const rows = () => personsToShow.map(person =>
     <Name
@@ -143,8 +146,7 @@ const App = () => {
     if (window.confirm(message)) {
       personService
         .deletep(id)
-        .then(returnedPerson => {
-          const toAdd = persons.map(person => person.id !== id ? person : returnedPerson.data);
+        .then(() => {
           setPersons(restPersons)
           setNewName('')
         })

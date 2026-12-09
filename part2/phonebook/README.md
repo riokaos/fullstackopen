@@ -1,3 +1,11 @@
+## theree is some issue with the proxy that it does not work well if not the full url is added withought the api.
+
+
+## running; 
+npx json-server --port 3001 --watch db.json
+npm start
+
+
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts

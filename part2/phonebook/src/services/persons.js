@@ -2,6 +2,7 @@ import axios from 'axios'
 // const baseUrl = 'http://localhost:3001/api/persons'
 // const baseUrl = 'http://phonebo.herokuapp.com/api/persons'
 const baseUrl = '/api/persons'
+// const baseUrl = '/persons'
 
 //We no longer return the promise returned by axios directly. Instead,
 //we assign the promise to the request variable and call its then method:
@@ -27,14 +28,11 @@ const deletep = (id, newObject) => {
   return request.then(response => response.data)
 }
 
-export default {
-  //since keys are the same as the variables to the rigth we can write it with a more
-  //compact syntaxis
+const personService = {
   getAll,
   create,
   update,
   deletep
-  // getAll: getAll,
-  // create: create,
-  // update: update
 }
+
+export default personService
