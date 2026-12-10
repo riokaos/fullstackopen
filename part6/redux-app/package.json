@@ -5,10 +5,9 @@
   "dependencies": {
     "@material-ui/core": "^4.11.0",
     "@material-ui/lab": "^4.0.0-alpha.56",
-    "@testing-library/jest-dom": "^4.2.4",
     "@testing-library/react": "^9.3.2",
     "@testing-library/user-event": "^7.1.2",
-    "axios": "^0.19.2",
+    "axios": "^1.22.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-redux": "^7.2.1",
@@ -40,6 +39,7 @@
     ]
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
     "deep-freeze": "0.0.1",
     "json-server": "^0.16.1",
     "redux-devtools-extension": "^2.13.8"
